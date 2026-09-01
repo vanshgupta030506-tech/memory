@@ -13,6 +13,7 @@ const burnState = {
 
 let mobileCardObserver = null;
 let candleCursor = null;
+let candleToggle = null;
 let burnChars = [];
 let lastBurnAt = 0;
 
@@ -111,6 +112,43 @@ function setCursorPosition(x, y) {
   if (candleCursor) {
     candleCursor.style.transform = `translate3d(${x - 9}px, ${y - 28}px, 0)`;
   }
+}
+
+function clearBurnMarks() {
+  burnChars.forEach((char) => {
+    char.classList.remove("is-scorched", "is-burning", "is-burned");
+    delete char.dataset.burning;
+  });
+}
+
+function setCandleMode(isLit) {
+  burnState.active = isLit && !document.body.classList.contains("is-touch");
+  document.body.classList.toggle("candle-off", !isLit);
+  clearBurnMarks();
+
+  if (candleToggle) {
+    candleToggle.textContent = isLit ? "Blow out" : "Ignite";
+    candleToggle.setAttribute("aria-pressed", String(isLit));
+  }
+
+  if (isLit) {
+    burnState.lastMoveTime = performance.now();
+    lastBurnAt = 0;
+    setCursorPosition(burnState.x, burnState.y);
+    requestAnimationFrame(runBurnLoop);
+  } else if (candleCursor) {
+    candleCursor.style.transform = "translate3d(-999px, -999px, 0)";
+  }
+}
+
+function initCandleToggle() {
+  candleToggle = document.getElementById("candle-toggle");
+
+  if (!candleToggle) return;
+
+  candleToggle.addEventListener("click", () => {
+    setCandleMode(document.body.classList.contains("candle-off"));
+  });
 }
 
 function wrapTextNode(textNode) {
@@ -243,7 +281,7 @@ function runBurnLoop(now) {
 }
 
 function handlePointerMove(event) {
-  if (document.body.classList.contains("is-touch")) return;
+  if (!burnState.active || document.body.classList.contains("is-touch")) return;
 
   const movedDistance = Math.hypot(event.clientX - burnState.lastMoveX, event.clientY - burnState.lastMoveY);
 
@@ -267,17 +305,19 @@ function handlePointerMove(event) {
 function initCandleBurn() {
   createCandleCursor();
   prepareBurnTargets();
+  initCandleToggle();
   setCursorPosition(window.innerWidth / 2, window.innerHeight / 2);
 
   if (!document.body.classList.contains("is-touch")) {
-    burnState.active = true;
     document.addEventListener("mousemove", handlePointerMove, { passive: true });
     document.addEventListener("mouseleave", () => {
       if (candleCursor) {
         candleCursor.style.transform = "translate3d(-999px, -999px, 0)";
       }
     });
-    requestAnimationFrame(runBurnLoop);
+    setCandleMode(true);
+  } else {
+    setCandleMode(false);
   }
 }
 

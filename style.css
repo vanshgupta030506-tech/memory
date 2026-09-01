@@ -14,8 +14,8 @@
   --shell: min(1152px, calc(100vw - 48px));
   --cursor-x: 50vw;
   --cursor-y: 50vh;
-  --light-radius: 112px;
-  --light-soft-radius: 210px;
+  --light-radius: 148px;
+  --light-soft-radius: 275px;
   --ember: #ff7a2f;
   --ember-soft: rgba(255, 122, 47, 0.28);
 }
@@ -42,6 +42,18 @@ body {
   position: relative;
 }
 
+body.candle-off {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #4d4d4d;
+  --line: rgba(17, 17, 17, 0.14);
+  --soft-line: #dfe0df;
+  --shadow: #d7d6d1;
+  --svg-monochrome-filter: brightness(0) saturate(100%);
+  cursor: auto;
+}
+
 body::before,
 body::after {
   content: "";
@@ -53,15 +65,15 @@ body::after {
 
 body::before {
   background:
-    radial-gradient(ellipse 124px 104px at var(--cursor-x) var(--cursor-y), rgba(255, 220, 150, 0.14) 0 18%, rgba(255, 163, 78, 0.08) 34%, rgba(94, 42, 18, 0.035) 56%, transparent 74%),
+    radial-gradient(ellipse 166px 138px at var(--cursor-x) var(--cursor-y), rgba(255, 220, 150, 0.15) 0 18%, rgba(255, 163, 78, 0.09) 34%, rgba(94, 42, 18, 0.04) 56%, transparent 74%),
     radial-gradient(ellipse var(--light-radius) calc(var(--light-radius) * 0.88) at var(--cursor-x) var(--cursor-y), transparent 0 36%, rgba(0, 0, 0, 0.74) 72%, rgba(0, 0, 0, 0.94) 100%),
     radial-gradient(ellipse var(--light-soft-radius) calc(var(--light-soft-radius) * 0.8) at var(--cursor-x) var(--cursor-y), transparent 0 24%, rgba(0, 0, 0, 0.88) 58%, rgba(0, 0, 0, 0.995) 100%);
 }
 
 body::after {
   background:
-    radial-gradient(ellipse 36px 28px at var(--cursor-x) var(--cursor-y), rgba(255, 246, 195, 0.5) 0 14%, rgba(255, 178, 75, 0.28) 42%, transparent 76%),
-    radial-gradient(ellipse 74px 58px at var(--cursor-x) var(--cursor-y), rgba(255, 108, 29, 0.13) 0 24%, rgba(255, 108, 29, 0.045) 52%, transparent 84%);
+    radial-gradient(ellipse 46px 36px at var(--cursor-x) var(--cursor-y), rgba(255, 246, 195, 0.5) 0 14%, rgba(255, 178, 75, 0.28) 42%, transparent 76%),
+    radial-gradient(ellipse 102px 78px at var(--cursor-x) var(--cursor-y), rgba(255, 108, 29, 0.13) 0 24%, rgba(255, 108, 29, 0.045) 52%, transparent 84%);
   mix-blend-mode: screen;
   opacity: 0.86;
 }
@@ -72,6 +84,12 @@ body.is-touch {
 
 body.is-touch::before,
 body.is-touch::after {
+  display: none;
+}
+
+body.candle-off::before,
+body.candle-off::after,
+body.candle-off .candle-cursor {
   display: none;
 }
 
@@ -105,13 +123,16 @@ body.is-touch::after {
 
 .candle-cursor::after {
   bottom: 11px;
-  width: 14px;
-  height: 18px;
-  border-radius: 55% 55% 60% 60%;
-  background: radial-gradient(circle at 50% 30%, #fff8d5 0 18%, #ffc468 30%, #ff9e39 58%, rgba(255, 98, 24, 0.85) 82%, rgba(255, 98, 24, 0) 100%);
-  filter: blur(0.25px);
-  box-shadow: 0 0 16px rgba(255, 144, 51, 0.62), 0 0 30px rgba(255, 120, 41, 0.28);
-  animation: flame-flicker 1.4s ease-in-out infinite;
+  width: 15px;
+  height: 22px;
+  border-radius: 52% 48% 58% 58%;
+  background:
+    radial-gradient(ellipse at 50% 74%, #fff6c8 0 14%, rgba(255, 232, 144, 0.82) 21%, transparent 35%),
+    radial-gradient(ellipse at 44% 50%, #ffd26d 0 28%, #ff9f39 48%, rgba(255, 91, 24, 0.88) 72%, transparent 100%);
+  filter: blur(0.2px);
+  box-shadow: 0 0 16px rgba(255, 144, 51, 0.68), 0 0 30px rgba(255, 120, 41, 0.3);
+  transform-origin: 50% 88%;
+  animation: flame-flicker 860ms ease-in-out infinite alternate;
 }
 
 a {
@@ -141,16 +162,57 @@ img {
 .topbar__inner {
   min-height: 60px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   text-transform: uppercase;
   font: 700 0.875rem/1 "IBM Plex Mono", monospace;
   letter-spacing: 0.14em;
+  padding-block: 14px 12px;
 }
 
 .navlink,
 .brand {
   padding: 8px 0;
+}
+
+.topbar__actions {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.candle-toggle {
+  border: 1px solid rgba(245, 231, 201, 0.2);
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: rgba(18, 12, 8, 0.72);
+  color: var(--text);
+  cursor: pointer;
+  font: 700 0.64rem/1 "IBM Plex Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.candle-toggle:hover {
+  background: rgba(53, 30, 18, 0.92);
+  border-color: rgba(255, 169, 98, 0.45);
+  transform: translateY(-1px);
+}
+
+body.candle-off .topbar {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+body.candle-off .candle-toggle {
+  border-color: rgba(17, 17, 17, 0.18);
+  background: #111111;
+  color: #ffffff;
+}
+
+body.candle-off .candle-toggle:hover {
+  background: #2d2d2d;
+  border-color: #111111;
 }
 
 .section {
@@ -518,6 +580,15 @@ h1 {
   text-shadow: none;
 }
 
+body.candle-off .burn-char {
+  color: inherit;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  text-shadow: none;
+  animation: none;
+}
+
 .cta > div:first-child {
   flex: 1 1 auto;
   min-width: 0;
@@ -608,17 +679,24 @@ h1 {
 }
 
 @keyframes flame-flicker {
-  0%,
+  0% {
+    border-radius: 48% 52% 58% 58%;
+    transform: translate(-56%, 1px) scale(0.94, 1.05) rotate(-5deg);
+  }
+
+  32% {
+    border-radius: 58% 42% 56% 60%;
+    transform: translate(-45%, -2px) scale(1.05, 0.97) rotate(4deg);
+  }
+
+  68% {
+    border-radius: 44% 56% 62% 54%;
+    transform: translate(-53%, -1px) scale(0.9, 1.12) rotate(-2deg);
+  }
+
   100% {
-    transform: translateX(-50%) scale(1, 1) rotate(-2deg);
-  }
-
-  30% {
-    transform: translateX(-50%) scale(0.92, 1.08) rotate(2deg);
-  }
-
-  65% {
-    transform: translateX(-50%) scale(1.06, 0.94) rotate(-1deg);
+    border-radius: 54% 46% 58% 58%;
+    transform: translate(-48%, 0) scale(1.02, 1) rotate(3deg);
   }
 }
 
@@ -635,8 +713,8 @@ h1 {
 @media (max-width: 1200px) {
   :root {
     --shell: min(100vw - 40px, 1152px);
-    --light-radius: 102px;
-    --light-soft-radius: 190px;
+    --light-radius: 126px;
+    --light-soft-radius: 232px;
   }
 
   .hero {
@@ -668,8 +746,8 @@ h1 {
 @media (max-width: 760px) {
   :root {
     --shell: calc(100vw - 24px);
-    --light-radius: 92px;
-    --light-soft-radius: 170px;
+    --light-radius: 112px;
+    --light-soft-radius: 206px;
   }
 
   .topbar__inner {
