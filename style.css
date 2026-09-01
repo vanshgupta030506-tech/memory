@@ -14,8 +14,8 @@
   --shell: min(1152px, calc(100vw - 48px));
   --cursor-x: 50vw;
   --cursor-y: 50vh;
-  --light-radius: 180px;
-  --light-soft-radius: 340px;
+  --light-radius: 112px;
+  --light-soft-radius: 210px;
   --ember: #ff7a2f;
   --ember-soft: rgba(255, 122, 47, 0.28);
 }
@@ -53,12 +53,15 @@ body::after {
 
 body::before {
   background:
-    radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(255, 214, 153, 0.16) 0 70px, rgba(255, 214, 153, 0.08) 70px 130px, transparent 180px),
-    radial-gradient(circle at var(--cursor-x) var(--cursor-y), transparent 0, rgba(0, 0, 0, 0.86) var(--light-radius), rgba(0, 0, 0, 0.97) var(--light-soft-radius));
+    radial-gradient(ellipse 124px 104px at var(--cursor-x) var(--cursor-y), rgba(255, 220, 150, 0.14) 0 18%, rgba(255, 163, 78, 0.08) 34%, rgba(94, 42, 18, 0.035) 56%, transparent 74%),
+    radial-gradient(ellipse var(--light-radius) calc(var(--light-radius) * 0.88) at var(--cursor-x) var(--cursor-y), transparent 0 36%, rgba(0, 0, 0, 0.74) 72%, rgba(0, 0, 0, 0.94) 100%),
+    radial-gradient(ellipse var(--light-soft-radius) calc(var(--light-soft-radius) * 0.8) at var(--cursor-x) var(--cursor-y), transparent 0 24%, rgba(0, 0, 0, 0.88) 58%, rgba(0, 0, 0, 0.995) 100%);
 }
 
 body::after {
-  background: radial-gradient(circle at var(--cursor-x) calc(var(--cursor-y) + 2px), rgba(255, 150, 54, 0.38) 0 32px, rgba(255, 105, 38, 0.18) 32px 86px, transparent 110px);
+  background:
+    radial-gradient(ellipse 36px 28px at var(--cursor-x) var(--cursor-y), rgba(255, 246, 195, 0.5) 0 14%, rgba(255, 178, 75, 0.28) 42%, transparent 76%),
+    radial-gradient(ellipse 74px 58px at var(--cursor-x) var(--cursor-y), rgba(255, 108, 29, 0.13) 0 24%, rgba(255, 108, 29, 0.045) 52%, transparent 84%);
   mix-blend-mode: screen;
   opacity: 0.86;
 }
@@ -632,8 +635,8 @@ h1 {
 @media (max-width: 1200px) {
   :root {
     --shell: min(100vw - 40px, 1152px);
-    --light-radius: 160px;
-    --light-soft-radius: 300px;
+    --light-radius: 102px;
+    --light-soft-radius: 190px;
   }
 
   .hero {
@@ -665,8 +668,8 @@ h1 {
 @media (max-width: 760px) {
   :root {
     --shell: calc(100vw - 24px);
-    --light-radius: 140px;
-    --light-soft-radius: 250px;
+    --light-radius: 92px;
+    --light-soft-radius: 170px;
   }
 
   .topbar__inner {

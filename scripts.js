@@ -190,13 +190,13 @@ function igniteChar(char) {
 
   window.setTimeout(() => {
     char.classList.remove("is-burning");
-  }, 180);
+  }, 120);
 
   window.setTimeout(() => {
     char.classList.remove("is-scorched");
     char.classList.add("is-burned");
     delete char.dataset.burning;
-  }, 900);
+  }, 520);
 }
 
 function findCharsNearCursor(radius) {
@@ -226,7 +226,7 @@ function runBurnLoop(now) {
   if (!burnState.active) return;
 
   const idleFor = now - burnState.lastMoveTime;
-  const nearbyChars = findCharsNearCursor(72);
+  const nearbyChars = findCharsNearCursor(84);
 
   nearbyChars.slice(0, 14).forEach(({ char }) => {
     if (!char.classList.contains("is-burned")) {
@@ -234,8 +234,8 @@ function runBurnLoop(now) {
     }
   });
 
-  if (idleFor > 1200 && now - lastBurnAt > 110) {
-    nearbyChars.slice(0, 3).forEach(({ char }) => igniteChar(char));
+  if (idleFor > 520 && now - lastBurnAt > 70) {
+    nearbyChars.slice(0, 5).forEach(({ char }) => igniteChar(char));
     lastBurnAt = now;
   }
 
